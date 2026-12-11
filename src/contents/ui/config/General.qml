@@ -128,6 +128,7 @@ KCM.SimpleKCM {
                 icon.name: "settings-configure"
                 enabled: customFontCheckbox.checked
                 onClicked: {
+                    fontDialog.selectedFont = fontDialog.fontChosen
                     fontDialog.open()
                 }
             }
