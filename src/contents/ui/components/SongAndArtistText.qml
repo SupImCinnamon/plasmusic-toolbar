@@ -42,7 +42,8 @@ Item {
     property bool showAlbum: !hideAlbumForSingles || (root.album != root.title)
 
     property font textFont: Kirigami.Theme.defaultFont
-    property font boldTextFont: Qt.font(Object.assign({}, textFont, {weight: Font.Bold}))
+    // Object.assign can't copy a font value type, so copy the fields that matter by hand
+    property font boldTextFont: Qt.font({family: textFont.family, pointSize: textFont.pointSize, italic: textFont.italic, weight: Font.Bold})
     property string title
     property string artists
     property string album
