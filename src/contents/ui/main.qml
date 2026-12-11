@@ -18,7 +18,24 @@ PlasmoidItem {
     readonly property bool showWhenNoMedia: plasmoid.configuration.showWhenNoMedia
     readonly property bool hidePlayerControlBinds: plasmoid.configuration.hidePlayerControlBindsInHoverTooltip
 
-    readonly property font baseFont: plasmoid.configuration.useCustomFont ? plasmoid.configuration.customFont : Kirigami.Theme.defaultFont
+    property font baseFont: pickBaseFont()
+
+    function pickBaseFont() {
+        if (plasmoid.configuration.useCustomFont) {
+            return plasmoid.configuration.customFont
+        }
+        return Kirigami.Theme.defaultFont
+    }
+
+    // A Font setting doesn't re-run the binding when it changes, so reassign it from the change signal
+    Connections {
+        target: plasmoid.configuration
+        function onValueChanged(key, value) {
+            if (key === "customFont" || key === "useCustomFont") {
+                widget.baseFont = widget.pickBaseFont()
+            }
+        }
+    }
 
     toolTipTextFormat: Text.PlainText
     toolTipMainText: player.playbackStatus > Mpris.PlaybackStatus.Stopped ? player.title : i18n("No media playing")
